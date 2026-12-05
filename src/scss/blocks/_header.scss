@@ -1,0 +1,285 @@
+@use "../global/variables" as *;
+
+.header {
+  &__top {
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid $color-solitude;
+  }
+
+  &__logo-link {
+    margin: 0 56px 0 0;
+    transition:
+      transform $transition-fast,
+      filter $transition-fast;
+    display: inline-block;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.03);
+      filter: brightness(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    svg {
+      height: 26px;
+      width: 140px;
+    }
+  }
+
+  &__catalog-btn {
+    background-color: transparent;
+    border: 1px solid $color-granny-smith-apple;
+    border-radius: 6px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 40px 0 0;
+    transition: all $transition-fast;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba($color-white, 0.3),
+        transparent
+      );
+      transition: left $transition-slow;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-granny-smith-apple-hover;
+      background-color: rgba($color-granny-smith-apple, 0.15);
+      transform: translateY(-2px);
+      box-shadow: $shadow-glow;
+
+      &::before {
+        left: 100%;
+      }
+    }
+
+    &:active {
+      border-color: $color-granny-smith-apple-active;
+      background-color: rgba($color-granny-smith-apple, 0.25);
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+
+    svg {
+      transition: transform $transition-fast;
+    }
+
+    &:hover .header__catalog-icon {
+      transform: rotate(5deg) scale(1.1);
+    }
+  }
+
+  &__catalog-text {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+
+  &__user-list {
+    margin: 0 0 0 auto;
+    display: flex;
+    padding: 0;
+    list-style: none;
+    gap: 20px;
+    position: relative;
+  }
+
+  &__user-text {
+    transition: color $transition-fast;
+  }
+
+  &__user-icon {
+    transition: all $transition-fast;
+  }
+
+  &__user-btn {
+    background-color: transparent;
+    border: none;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 16.8px;
+    gap: 5px;
+    position: relative;
+    transition: all $transition-fast;
+    border-radius: 8px;
+
+    & .header__user-icon {
+      height: 24px;
+      width: 24px;
+      transition: all $transition-fast;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba($color-granny-smith-apple, 0.1);
+      transform: translateY(-2px);
+
+      .header__user-text {
+        color: $color-granny-smith-apple-hover;
+      }
+
+      .header__user-icon {
+        fill: $color-granny-smith-apple-hover;
+        transform: scale(1.1) rotate(-5deg);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+
+      .header__user-text {
+        color: $color-granny-smith-apple-active;
+      }
+
+      .header__user-icon {
+        fill: $color-granny-smith-apple-active;
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  &__user-count {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background-color: $color-granny-smith-apple;
+    position: absolute;
+    top: -5px;
+    right: -13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid $color-white;
+    color: $color-black;
+    font-size: 11px;
+    font-weight: 600;
+    transition:
+      transform $transition-bounce,
+      background-color $transition-fast;
+    box-shadow: $shadow-sm;
+
+    .header__user-btn:hover & {
+      transform: scale(1.2);
+      background-color: $color-granny-smith-apple-hover;
+    }
+  }
+
+  &__bottom {
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__nav-link {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22.4px;
+    text-decoration: none;
+    color: inherit;
+    transition: all $transition-fast;
+    position: relative;
+    display: inline-block;
+    padding: 4px 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        $color-granny-smith-apple,
+        $color-fern
+      );
+      transition: width $transition-normal;
+      border-radius: 2px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $color-granny-smith-apple-hover;
+      transform: translateY(-2px);
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    &:active {
+      color: $color-granny-smith-apple-active;
+      transform: translateY(0);
+
+      &::after {
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          $color-fern-hover,
+          $color-granny-smith-apple-active
+        );
+      }
+    }
+  }
+
+  &__contacts {
+    margin: 0 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__btn {
+    width: 170px;
+  }
+
+  &__phone {
+    font-size: 14px;
+    line-height: 19.6px;
+    text-decoration: none;
+    color: inherit;
+    transition: all $transition-fast;
+    position: relative;
+    display: inline-block;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-granny-smith-apple-hover;
+      transform: scale(1.02);
+    }
+
+    &:active {
+      color: $color-granny-smith-apple-active;
+      transform: scale(0.98);
+    }
+  }
+}

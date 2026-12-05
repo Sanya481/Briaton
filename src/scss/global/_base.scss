@@ -1,0 +1,9 @@
+// Предотвращение скролла страницы при открытии бокового меню
+body.menu-open {
+  overflow: hidden;
+}
+
+// Убираем стандартный outline для focus-visible, используя кастомные стили
+*:focus-visible {
+  outline: none;
+}

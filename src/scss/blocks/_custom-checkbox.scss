@@ -1,0 +1,105 @@
+@use "../global/variables" as *;
+
+.custom-checkbox {
+  display: inline-block;
+
+  $root: &;
+
+  &__field:checked {
+    + #{$root}__label {
+      #{$root}__icon {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translateY(-50%);
+      }
+
+      &::before {
+        background: linear-gradient(
+          135deg,
+          $color-granny-smith-apple,
+          $color-fern
+        );
+        border-color: $color-granny-smith-apple;
+        box-shadow: 0 0 8px rgba($color-granny-smith-apple, 0.4);
+      }
+    }
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 35px;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 22.4px;
+    position: relative;
+    cursor: pointer;
+    transition: all $transition-fast;
+    border-radius: 6px;
+    margin: 0;
+
+    &::before {
+      content: "";
+      height: 18px;
+      width: 18px;
+      border: 2px solid $color-dark-gray;
+      border-radius: 5px;
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: all $transition-fast;
+      background-color: $color-white;
+    }
+
+    &:hover {
+      background-color: rgba($color-granny-smith-apple, 0.08);
+
+      &::before {
+        border-color: $color-granny-smith-apple-hover;
+        box-shadow: 0 0 8px rgba($color-granny-smith-apple, 0.3);
+      }
+
+      #{$root}__name {
+        color: $color-granny-smith-apple-hover;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-granny-smith-apple;
+      outline-offset: 2px;
+      background-color: rgba($color-granny-smith-apple, 0.08);
+
+      &::before {
+        border-color: $color-granny-smith-apple-hover;
+        box-shadow: 0 0 8px rgba($color-granny-smith-apple, 0.3);
+      }
+
+      #{$root}__name {
+        color: $color-granny-smith-apple-hover;
+      }
+    }
+
+    &:active {
+      &::before {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  &__count {
+    color: $color-dark-gray;
+    transition: color $transition-fast;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 60%;
+    left: 9px;
+    transform: translateY(-50%) scale(0) rotate(-45deg);
+    opacity: 0;
+    transition: all $transition-bounce;
+    fill: $color-white;
+    width: 12px;
+    height: 12px;
+  }
+}

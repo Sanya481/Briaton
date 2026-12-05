@@ -1,0 +1,135 @@
+@use "../global/variables" as *;
+
+.btn {
+  padding: 12px 24px;
+  background: linear-gradient(
+    135deg,
+    $color-granny-smith-apple 0%,
+    $color-fern 100%
+  );
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.6px;
+  justify-content: center;
+  transition: all $transition-fast;
+  text-decoration: none;
+  color: $color-black;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    $shadow-sm,
+    0 4px 15px rgba($color-granny-smith-apple, 0.3);
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($color-white, 0.4),
+      transparent
+    );
+    transition: left $transition-slow;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md, $shadow-glow-hover;
+    background: linear-gradient(
+      135deg,
+      $color-granny-smith-apple-hover 0%,
+      $color-fern-hover 100%
+    );
+    outline: none;
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow:
+      $shadow-sm,
+      0 2px 8px rgba($color-granny-smith-apple, 0.4);
+    background: linear-gradient(
+      135deg,
+      $color-granny-smith-apple-active 0%,
+      $color-fern-active 100%
+    );
+  }
+
+  &--secondary {
+    background: transparent;
+    border: 2px solid $color-vista-blue;
+    box-shadow: none;
+    color: $color-black;
+
+    &::before {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba($color-vista-blue, 0.3),
+        transparent
+      );
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-vista-blue-hover;
+      background: rgba($color-vista-blue, 0.1);
+      box-shadow: 0 4px 15px rgba($color-vista-blue, 0.3);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    &:active {
+      border-color: $color-granny-smith-apple-active;
+      background: rgba($color-granny-smith-apple, 0.15);
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 8px rgba($color-granny-smith-apple, 0.3);
+    }
+  }
+
+  &--big {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 25.2px;
+    padding: 15px 32px;
+  }
+
+  &--icon {
+    gap: 16px;
+
+    svg {
+      transition: transform $transition-fast;
+    }
+
+    &:hover svg {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-granny-smith-apple;
+      outline-offset: 2px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}

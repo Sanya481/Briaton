@@ -1,0 +1,310 @@
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+.modal--active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal__content {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+  padding: 40px 40px 32px;
+  border-radius: 32px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 2px #ffd70033,
+    0 0 30px #ffa72666;
+  text-align: center;
+
+  animation: warmGlow 0.4s ease-out;
+}
+
+@keyframes warmGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    box-shadow: 0 0 0 rgba(255, 167, 38, 0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+    box-shadow: 0 0 30px #ffa726;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.3),
+      0 0 0 2px #ffd70033,
+      0 0 30px #ffa72666;
+  }
+}
+
+.modal__icon {
+  margin-bottom: 20px;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #fff3e0;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #b35e00;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffe0b2;
+    transform: rotate(90deg);
+    color: #ff8c00;
+  }
+
+  &:active {
+    background-color: #ffd180;
+    transform: rotate(90deg) scale(0.95);
+  }
+}
+
+.modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal__title {
+  margin: 0 0 16px;
+}
+
+.modal__greeting {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f57c00, #ffb300);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.modal__subtitle {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+  color: #8b5a2b;
+}
+
+.modal__text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5d3f1a;
+  background-color: #fff5e6;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #ffd9b3;
+}
+
+.modal__text strong {
+  color: #b35e00;
+  font-weight: 600;
+}
+
+.modal__hint {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: #b77d44;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal__action-btn {
+  background: linear-gradient(135deg, #fb8c00, #ffb300);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px #ffb74d80;
+  border: 1px solid #ffe0b2;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px #ff9800;
+    background: linear-gradient(135deg, #f57c00, #ffa000);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 20px #ff9800;
+    background: linear-gradient(135deg, #e65100, #f57c00);
+  }
+}
+
+/* Специфичные стили для модалки ошибки */
+.modal--error .modal__content {
+  background: linear-gradient(145deg, #fff5f0 0%, #fff0e6 100%);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 2px #ffaa8033,
+    0 0 30px #ff8a5c80;
+}
+
+/* Иконка ошибки */
+.modal__icon--error svg {
+  animation: softPulse 2s infinite;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Заголовок ошибки */
+.modal__title--error .modal__greeting {
+  background: linear-gradient(135deg, #bf360c, #e65100);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 24px; /* Чуть меньше, чтобы не кричал */
+}
+
+.modal__title--error .modal__subtitle {
+  color: #b35e00;
+  font-size: 18px;
+}
+
+/* Текст ошибки */
+.modal__text--error {
+  background-color: #fff5eb;
+  border: 1px solid #ffccbc;
+  color: #5d3f1a;
+  margin-bottom: 16px;
+}
+
+/* Блок с подсказкой */
+.modal__error-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffefe3;
+  padding: 12px 16px;
+  border-radius: 40px;
+  margin: 0 0 24px;
+  border: 1px dashed #ffa270;
+}
+
+.modal__hint-icon {
+  font-size: 20px;
+  animation: subtleWobble 3s infinite;
+}
+
+@keyframes subtleWobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.modal__hint-text {
+  margin: 0;
+  font-size: 14px;
+  color: #b35e00;
+  font-style: italic;
+}
+
+/* Кнопки действий */
+.modal__error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal__action-btn--error {
+  background: linear-gradient(135deg, #e65100, #bf360c);
+  box-shadow: 0 8px 20px #ff8a5c80;
+  flex: 1;
+}
+
+.modal__action-btn--error:hover {
+  background: linear-gradient(135deg, #bf360c, #e65100);
+  box-shadow: 0 12px 28px #ff6d4d;
+}
+
+.modal__secondary-btn {
+  background: transparent;
+  border: 2px solid #ffb27f;
+  color: #b35e00;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 0.7;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffefe3;
+    border-color: #e65100;
+    color: #bf360c;
+  }
+
+  &:active {
+    background-color: #ffe0b2;
+    border-color: #bf360c;
+    color: #a04000;
+  }
+}

@@ -1,0 +1,77 @@
+@use '../global/variables' as *;
+
+.breadcrumbs {
+  margin: 20px 0 60px 0;
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 15px;
+    display: flex;
+    align-items: center;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19.6px;
+    color: $color-black;
+    text-decoration: none;
+    transition: all $transition-fast;
+    position: relative;
+    padding: 4px 0;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        $color-granny-smith-apple,
+        $color-fern
+      );
+      transition: width $transition-fast;
+      border-radius: 2px;
+    }
+
+    &:not(:last-child) {
+      padding: 0 15px 0 0;
+      border-right: 1px solid $color-solitude;
+    }
+
+    // 2. Ховер эффекты
+    &:hover,
+    &:focus-visible {
+      color: $color-granny-smith-apple-hover;
+      transform: translateY(-1px);
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    &[aria-current='page'] {
+      color: $color-fern;
+      pointer-events: none;
+
+      &::after {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          $color-fern,
+          $color-granny-smith-apple
+        );
+      }
+    }
+  }
+}

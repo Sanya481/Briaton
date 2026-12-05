@@ -1,0 +1,133 @@
+@use "../global/variables" as *;
+
+.basket {
+  background-color: $color-white;
+  border-radius: 12px;
+  padding: 20px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 18px);
+  box-shadow: $shadow-lg;
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+  pointer-events: none;
+  transition: all $transition-normal;
+  z-index: 100;
+  border: 1px solid rgba($color-granny-smith-apple, 0.2);
+
+  &--active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+  }
+
+  &__empty-block {
+    text-align: center;
+    padding: 40px;
+    width: 366px;
+    color: $color-dim-gray;
+    font-size: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0 4px 0 0;
+    max-height: 400px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: $color-granny-smith-apple $color-white-smoke;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: $color-white-smoke;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $color-granny-smith-apple;
+      border-radius: 3px;
+      transition: background $transition-fast;
+
+      &:hover {
+        background: $color-granny-smith-apple-hover;
+      }
+    }
+  }
+
+  &__item {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 60px 170px 76px 20px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16.8px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: rgba($color-granny-smith-apple, 0.05);
+    }
+
+    &-close {
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      background-color: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: all $transition-fast;
+      cursor: pointer;
+
+      svg {
+        transition: all $transition-fast;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: rgba($color-granny-smith-apple, 0.15);
+
+        svg {
+          fill: $color-granny-smith-apple-hover;
+          transform: scale(1.2) rotate(90deg);
+        }
+      }
+
+      &:active {
+        background-color: rgba($color-granny-smith-apple, 0.25);
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  &__img {
+    align-items: flex-start;
+    background-color: $color-white-smoke;
+    border-radius: 8px;
+    display: flex;
+    height: 60px;
+    justify-content: center;
+    width: 60px;
+    overflow: hidden;
+
+    img {
+      height: 60px;
+      object-fit: contain;
+      width: 60px;
+    }
+  }
+}

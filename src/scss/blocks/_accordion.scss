@@ -1,0 +1,148 @@
+@use "../global/variables" as *;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  $root: &;
+
+  &__element {
+    border-bottom: 1px solid rgba($color-black, 0.08);
+    padding: 0 0 24px;
+    transition: border-color $transition-fast;
+
+    &:hover {
+      border-bottom-color: rgba($color-granny-smith-apple, 0.3);
+    }
+  }
+
+  &__btn-icon {
+    position: absolute;
+    height: 32px;
+    width: 32px;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    transition: all $transition-fast;
+
+    &::after {
+      height: 19px;
+      width: 2px;
+      transition: all $transition-fast;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      height: 2px;
+      width: 19px;
+      background-color: $color-black;
+      border-radius: 10px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: all $transition-fast;
+    }
+  }
+
+  &__btn-text {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 36px;
+    transition: all $transition-fast;
+    display: inline-block;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 12px 72px 12px 0;
+    position: relative;
+    cursor: pointer;
+    transition: all $transition-fast;
+    border-radius: 8px;
+
+    &--active {
+      .accordion__btn-icon::after {
+        opacity: 0;
+      }
+
+      + #{$root}__content {
+        display: flex;
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba($color-granny-smith-apple, 0.05);
+
+      .accordion__btn-text {
+        color: $color-granny-smith-apple-hover;
+        transform: translateX(4px);
+      }
+
+      .accordion__btn-icon {
+        &::before,
+        &::after {
+          background-color: $color-granny-smith-apple-hover;
+        }
+      }
+    }
+
+    &:active {
+      background-color: rgba($color-granny-smith-apple, 0.1);
+      transform: scale(0.98);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+  }
+
+  &__content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    transition:
+      opacity $transition-normal,
+      height $transition-normal;
+  }
+
+  &__inner {
+    padding: 12px 0 0;
+  }
+
+  &__text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    color: rgba($color-black, 0.8);
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+// Стили для открытия/закрытия
+.accordion__element.open .accordion__content {
+  opacity: 1;
+}
+
+.accordion__element.open .accordion__btn-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
