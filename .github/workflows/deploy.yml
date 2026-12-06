@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+# 1. Когда запускать этот workflow?
+on:
+  push:
+    branches: ['main'] # При каждом пуше в ветку main
+  workflow_dispatch: # И разрешаем запускать вручную из вкладки Actions
+
+# 2. Какие права нужны workflow'у?
+permissions:
+  contents: read
+  pages: write # Разрешение на запись в GitHub Pages
+  id-token: write # Необходимо для безопасного деплоя
+
+# 3. Сама задача
+jobs:
+  # Название нашей задачи (может быть любым)
+  deploy:
+    # 3.1. На каком виртуальном компьютере всё это выполнять
+    runs-on: ubuntu-latest
+
+    # 3.2. Окружение (нужно для получения ссылки на сайт)
+    # environment:
+    # name: github-pages
+    # url: ${{ steps.deployment.outputs.page_url }}
+
+    # 3.3. Последовательность шагов
+    steps:
+      # Шаг 1: Получить код из репозитория
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      # Шаг 2: Установить Node.js (нужен для работы Vite и Biome)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      # Шаг 3: Установить зависимости (используем npm ci для чистоты)
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Шаг 4: ПРОВЕРКА КАЧЕСТВА (запускаем Biome в строгом режиме)
+      - name: Run Biome CI
+        run: pnpm exec biome ci src/ # 👈 Здесь мы говорим Biome проверить папку src/
+
+      # Шаг 5: Собрать проект (создастся папка dist)
+      - name: Build project
+        run: pnpm run build
+
+      # Шаг 6: Подготовить артефакт для GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      # Шаг 7: Загрузить собранные файлы (из папки dist)
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist' # 👈 Важно: указываем именно папку dist
+
+      # Шаг 8: Опубликовать на GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment # 👈 Этот id нужен для шага environment
+        uses: actions/deploy-pages@v4
