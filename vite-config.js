@@ -3,7 +3,7 @@ import legacy from '@vitejs/plugin-legacy'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-  base: './Briaton/',
+  base: '/Briaton/',
   plugins: [
     // `legacy` - поддержка старых браузеров
     legacy({
