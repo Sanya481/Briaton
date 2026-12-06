@@ -1,6 +1,6 @@
 import JustValidate from 'just-validate';
-import { showSuccessModalFeedback } from './FeedbackModalSuccess.js';
 import { showErrorModalFeedback } from './FeedbackModalError.js';
+import { showSuccessModalFeedback } from './FeedbackModalSuccess.js';
 
 const feedbackForm = document.querySelector('.questions__form');
 const fieldName = feedbackForm.querySelector('.custom-input__field--name');

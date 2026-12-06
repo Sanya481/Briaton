@@ -1,4 +1,4 @@
-@use "../global/variables" as *;
+@use '../global/variables' as *;
 
 .custom-radio {
   position: relative;
@@ -86,7 +86,7 @@
     &::after {
       background-color: $color-white;
       border-radius: 50%;
-      content: "";
+      content: '';
       height: 16px;
       left: 3px;
       position: absolute;

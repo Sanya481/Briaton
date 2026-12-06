@@ -1,4 +1,4 @@
-@use "../global/variables" as *;
+@use '../global/variables' as *;
 
 .footer {
   background-color: $color-black;
@@ -61,7 +61,7 @@
     padding: 4px 0;
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       bottom: 0;
       left: 0;
@@ -110,7 +110,7 @@
 
     &:not(:last-child) {
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         top: 0;
         width: 1px;
@@ -135,7 +135,7 @@
     position: relative;
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       bottom: -4px;
       left: 0;

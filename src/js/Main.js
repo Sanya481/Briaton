@@ -1,15 +1,15 @@
-import { renderProducts } from '@/utils/ProductRender.js';
 import getProducts from '@/api/Api.js';
-import initSideMenu from '@/view/BurgerMenu.js';
-import initCitySelector from '@/view/LocationMenu.js';
+import { renderProducts } from '@/utils/ProductRender.js';
 import { initAccordion } from '@/view/Accordion.js';
+import initSideMenu from '@/view/BurgerMenu.js';
 import { initDayProductsSlider } from '@/view/DayProductsSlider.js';
+import initCitySelector from '@/view/LocationMenu.js';
 
 import '@/view/feedbackForm/FeedbackForm.js';
-import { initCatalog } from '@/controller/Catalog.js';
 import { initCart } from '@/controller/Cart.js';
-import { createCatalogStore } from '@/store/CatalogStore.js';
+import { initCatalog } from '@/controller/Catalog.js';
 import { createCartStore } from '@/store/CartStore.js';
+import { createCatalogStore } from '@/store/CatalogStore.js';
 
 import '../scss/style.scss';
 
