@@ -20,24 +20,24 @@ jobs:
     runs-on: ubuntu-latest
 
     # 3.2. Окружение (нужно для получения ссылки на сайт)
-    # environment:
-    # name: github-pages
-    # url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     # 3.3. Последовательность шагов
     steps:
       # Шаг 1: Получить код из репозитория
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@v4
         with:
           version: 9
 
       # Шаг 2: Установить Node.js (нужен для работы Vite и Biome)
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 20
           cache: 'pnpm'
