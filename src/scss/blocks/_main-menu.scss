@@ -1,4 +1,4 @@
-@use "../global/variables" as *;
+@use '../global/variables' as *;
 
 .main-menu {
   bottom: 0;
@@ -28,7 +28,7 @@
   &::before {
     background-color: rgba($color-black, 0.7);
     backdrop-filter: blur(4px);
-    content: "";
+    content: '';
     height: 100%;
     left: 0;
     position: absolute;
@@ -125,7 +125,7 @@
     font-weight: 400;
 
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       left: 0;
       top: 50%;

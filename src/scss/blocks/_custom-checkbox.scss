@@ -1,4 +1,4 @@
-@use "../global/variables" as *;
+@use '../global/variables' as *;
 
 .custom-checkbox {
   display: inline-block;
@@ -38,7 +38,7 @@
     margin: 0;
 
     &::before {
-      content: "";
+      content: '';
       height: 18px;
       width: 18px;
       border: 2px solid $color-dark-gray;

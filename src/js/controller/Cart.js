@@ -1,3 +1,4 @@
+import { createCartLogic } from '@/logic/CartLogic.js';
 import { initAddToCartProduct } from '@/view/cart/CartAddItem.js';
 import { initRemoveCartProduct } from '@/view/cart/CartRemoveItem.js';
 import { renderCartProducts } from '@/view/cart/CartRender.js';
@@ -5,7 +6,6 @@ import { initCartAction } from '@/view/cart/OpenCart.js';
 import { renderEmptyBlock } from '@/view/cart/RenderEmptyBlock.js';
 import { updateCartClasses } from '@/view/cart/UpdateCartClasses.js';
 import { updateCartCount } from '@/view/cart/UpdateCartCount.js';
-import { createCartLogic } from '@/logic/CartLogic.js';
 
 let cartStore;
 let cartLogic;
