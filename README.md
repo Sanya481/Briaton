@@ -16,7 +16,7 @@
 
 **Briaton** — это страница каталога осветительных систем с полным циклом e-commerce взаимодействия: от фильтрации товаров до управления корзиной.
 
-🔗 **[Открыть демо (GitHub Pages)](ССЫЛКА_НА_ТВОЙ_GH_PAGES)**
+🔗 **[Открыть демо (GitHub Pages)](https://sanya481.github.io/Briaton/)**
 
 ![Скриншот каталога](./public/assets/images/catalog-screenshot.webp)
 

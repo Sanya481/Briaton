@@ -1,6 +1,6 @@
-import { images } from '../Images';
+import { images } from '../Images'
 
-const API_URL = '/data/data.json';
+const API_URL = `${import.meta.env.BASE_URL}data/data.json`
 
 /**
  * Получение списка товаров
@@ -8,21 +8,21 @@ const API_URL = '/data/data.json';
  */
 const getProducts = async () => {
   try {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL)
     if (!response.ok) {
-      throw new Error(`Ошибка HTTP: ${response.status}`);
+      throw new Error(`Ошибка HTTP: ${response.status}`)
     }
-    const data = await response.json();
+    const data = await response.json()
     const processedData = data.map((product) => ({
       ...product,
       image: images[product.image.replace('../images/', '')] || product.image,
-    }));
+    }))
 
-    return processedData;
+    return processedData
   } catch (error) {
-    console.error('Ошибка при получении данных с сервера:', error.message);
-    return [];
+    console.error('Ошибка при получении данных с сервера:', error.message)
+    return []
   }
-};
+}
 
-export default getProducts;
+export default getProducts
