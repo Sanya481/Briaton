@@ -1,7 +1,7 @@
-import { sprite } from '@/Images.js';
-import { formatPrice } from '@/utils/PriceFormatter.js';
+import { sprite } from '../../Images'
+import { formatPrice } from '../../utils/PriceFormatter'
 
-const basketList = document.querySelector('[data-js-basket-list]');
+const basketList = document.querySelector('[data-js-basket-list]')
 
 /**
  * Генерация HTML карточки товара в корзине
@@ -30,7 +30,7 @@ const renderCartProduct = ({ id, name, image, price }) => `
         <use xlink:href="${sprite}#icon-close"></use>
       </svg>
     </button>
-  `;
+  `
 
 /**
  * Создание элемента товара
@@ -38,12 +38,12 @@ const renderCartProduct = ({ id, name, image, price }) => `
  * @returns {HTMLLIElement}
  */
 const createProductItem = (product) => {
-  const liEl = document.createElement('li');
-  liEl.className = 'basket__item';
-  liEl.innerHTML = renderCartProduct(product);
+  const liEl = document.createElement('li')
+  liEl.className = 'basket__item'
+  liEl.innerHTML = renderCartProduct(product)
 
-  return liEl;
-};
+  return liEl
+}
 
 /**
  * Отрисовка товаров в корзине
@@ -51,14 +51,14 @@ const createProductItem = (product) => {
  */
 export const renderCartProducts = (products) => {
   if (!basketList) {
-    return;
+    return
   }
 
-  const fragment = document.createDocumentFragment();
-  const cartProductsEls = products.map((product) => createProductItem(product));
+  const fragment = document.createDocumentFragment()
+  const cartProductsEls = products.map((product) => createProductItem(product))
 
   cartProductsEls.forEach((li) => {
-    fragment.appendChild(li);
-  });
-  basketList.replaceChildren(fragment);
-};
+    fragment.appendChild(li)
+  })
+  basketList.replaceChildren(fragment)
+}
