@@ -1,4 +1,4 @@
-import { images } from '@/Images.js';
+import { images } from '../Images';
 
 const API_URL = '/data/data.json';
 

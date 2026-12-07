@@ -1,5 +1,5 @@
-import { applyFilters } from '@/view/filters/FilterTypes.js';
-import { applySort } from '@/view/Sort.js';
+import { applyFilters } from '../view/filters/FilterTypes';
+import { applySort } from '../view/Sort';
 
 /**
  * Пересчёт пагинации

@@ -1,11 +1,11 @@
-import { createCatalogLogic } from '@/logic/CatalogLogic.js';
-import { renderProducts } from '@/utils/ProductRender.js';
-import { updateFilterCounts } from '@/view/filters/FilterCount.js';
-import { initStatusFilters } from '@/view/filters/FilterStatus.js';
-import { initTypeFilters } from '@/view/filters/FilterTypes.js';
-import { initResetFormFilters } from '@/view/filters/ResetFilters.js';
-import { initPagination, renderPagination } from '@/view/Pagination.js';
-import { initSort } from '@/view/Sort.js';
+import { createCatalogLogic } from '../logic/CatalogLogic';
+import { renderProducts } from '../utils/ProductRender';
+import { updateFilterCounts } from '../view/filters/FilterCount';
+import { initStatusFilters } from '../view/filters/FilterStatus';
+import { initTypeFilters } from '../view/filters/FilterTypes';
+import { initResetFormFilters } from '../view/filters/ResetFilters';
+import { initPagination, renderPagination } from '../view/Pagination';
+import { initSort } from '../view/Sort';
 
 const catalogList = document.querySelector('.catalog__list');
 

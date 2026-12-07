@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite'
 import legacy from '@vitejs/plugin-legacy'
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 export default defineConfig({
   base: '/Briaton/',
@@ -15,20 +19,7 @@ export default defineConfig({
   // Алиасы для удобных импортов
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src/js', import.meta.url)),
-      '@components': fileURLToPath(
-        new URL('./src/js/components', import.meta.url),
-      ),
-      '@controller': fileURLToPath(
-        new URL('./src/js/controller', import.meta.url),
-      ),
-      '@logic': fileURLToPath(new URL('./src/js/logic', import.meta.url)),
-      '@store': fileURLToPath(new URL('./src/js/store', import.meta.url)),
-      '@utils': fileURLToPath(new URL('./src/js/utils', import.meta.url)),
-      '@api': fileURLToPath(new URL('./src/js/api', import.meta.url)),
-      '@view': fileURLToPath(new URL('./src/js/view', import.meta.url)),
-      '@scss': fileURLToPath(new URL('./src/scss', import.meta.url)),
-      '@images': fileURLToPath(new URL('./src/images', import.meta.url)),
+      '@': path.resolve(__dirname, './src'),
     },
   },
   // Глобальные переменные SCSS

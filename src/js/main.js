@@ -1,17 +1,14 @@
-import getProducts from '@/api/Api.js';
-import { renderProducts } from '@/utils/ProductRender.js';
-import { initAccordion } from '@/view/Accordion.js';
-import initSideMenu from '@/view/BurgerMenu.js';
-import { initDayProductsSlider } from '@/view/DayProductsSlider.js';
-import initCitySelector from '@/view/LocationMenu.js';
-
-import '@/view/feedbackForm/FeedbackForm.js';
-import { initCart } from '@/controller/Cart.js';
-import { initCatalog } from '@/controller/Catalog.js';
-import { createCartStore } from '@/store/CartStore.js';
-import { createCatalogStore } from '@/store/CatalogStore.js';
-
 import '../scss/style.scss';
+import getProducts from './api/Api';
+import { initCart } from './controller/Cart';
+import { initCatalog } from './controller/Catalog';
+import { createCartStore } from './store/CartStore';
+import { createCatalogStore } from './store/CatalogStore';
+import { renderProducts } from './utils/ProductRender';
+import { initAccordion } from './view/Accordion';
+import initSideMenu from './view/BurgerMenu';
+import { initDayProductsSlider } from './view/DayProductsSlider';
+import initCitySelector from './view/LocationMenu';
 
 const dayProductsList = document.querySelector('.day-products__list');
 

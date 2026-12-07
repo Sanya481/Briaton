@@ -1,7 +1,8 @@
 import tippy from 'tippy.js';
 import { v4 as uuidv4 } from 'uuid';
-import { sprite } from '@/Images.js';
+
 import 'tippy.js/dist/tippy.css';
+import { sprite } from '../Images.js';
 import { formatPrice } from './PriceFormatter.js';
 
 const CITY = {

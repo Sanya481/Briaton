@@ -1,4 +1,4 @@
-import createFocusTrap from '@/utils/FocusTrap.js';
+import createFocusTrap from '../utils/FocusTrap';
 
 /**
  * Инициализация меню выбора города
