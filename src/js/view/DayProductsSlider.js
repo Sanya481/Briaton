@@ -1,7 +1,7 @@
+import 'swiper/css/navigation';
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/navigation';
 
 /**
  * Инициализация слайдера товаров дня
@@ -32,7 +32,7 @@ export const initDayProductsSlider = (products) => {
     watchOverflow: true,
 
     navigation: {
-      nextEl: '.day-products__navigation-btn--next',
+      nextEl: ".day-products__navigation-btn--next",
       prevEl: '.day-products__navigation-btn--prev',
     },
 
