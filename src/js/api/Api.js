@@ -1,4 +1,4 @@
-import { images } from '../Images';
+import { images } from '../Images'
 
 const API_URL = `${import.meta.env.BASE_URL}data/data.json`;
 
@@ -20,7 +20,7 @@ const getProducts = async () => {
 
     return processedData;
   } catch (error) {
-    console.error('Ошибка при получении данных с сервера:', error.message);
+    console.error("Ошибка при получении данных с сервера:", error.message);
     return [];
   }
 };

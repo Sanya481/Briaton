@@ -15,7 +15,7 @@ export const applyFilters = (products, filters) => {
     return filters[type];
   });
 
-  const statusFilter = filters.status || 'all-item';
+  var statusFilter = filters.status || 'all-item';
 
   return products.filter((product) => {
     const hasAvailability = Object.values(product.availability).some(
