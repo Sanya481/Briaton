@@ -32,7 +32,7 @@ export const initDayProductsSlider = (products) => {
     watchOverflow: true,
 
     navigation: {
-      nextEl: ".day-products__navigation-btn--next",
+      nextEl: '.day-products__navigation-btn--next',
       prevEl: '.day-products__navigation-btn--prev',
     },
 
