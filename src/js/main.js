@@ -1,13 +1,13 @@
+import getProducts from './api/Api';
 import { initCart } from './controller/Cart';
 import { initCatalog } from './controller/Catalog';
 import { createCartStore } from './store/CartStore';
 import { createCatalogStore } from './store/CatalogStore';
-import getProducts from './api/Api';
 import { renderProducts } from './utils/ProductRender';
 import { initAccordion } from './view/Accordion';
 import '../scss/style.scss';
 import initSideMenu from './view/BurgerMenu';
-import { initDayProductsSlider } from './view/DayProductsSlider'
+import { initDayProductsSlider } from './view/DayProductsSlider';
 import initCitySelector from './view/LocationMenu';
 
 const dayProductsList = document.querySelector('.day-products__list');
@@ -24,9 +24,6 @@ const initApp = async () => {
     initCatalog(catalogStore);
     initCart(cartStore, catalogStore);
 
-    const x = ; // Незавершенное выражение
-    const y = ; // Незавершенное выражение
-
     // Товары дня
     renderProducts(
       dayProductsList,
@@ -37,7 +34,7 @@ const initApp = async () => {
     initSideMenu();
     initCitySelector();
     // initTooltipProduct()
-    initAccordion()
+    initAccordion();
     setTimeout(() => {
       initDayProductsSlider(goodsOfDay);
     }, 200);
