@@ -24,6 +24,8 @@ const initApp = async () => {
     initCatalog(catalogStore);
     initCart(cartStore, catalogStore);
 
+    const x = ; // Незавершенное выражение
+
     // Товары дня
     renderProducts(
       dayProductsList,
