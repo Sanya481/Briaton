@@ -71,4 +71,4 @@ npm run dev
 
 👉 [Vanilla-JS-Apps](https://github.com/Sanya481/Vanilla-JS-Apps) — 11 приложений, демонстрирующих работу с DOM, LocalStorage и Promise.
 
-👉 [TaskFlow)](https://github.com/Sanya481/TaskFlow) — менеджер задач на Vanilla JS с модульной архитектурой, фильтрацией, сортировкой и адаптивным дизайном.
+👉 [TaskFlow](https://github.com/Sanya481/TaskFlow) — менеджер задач на Vanilla JS с модульной архитектурой, фильтрацией, сортировкой и адаптивным дизайном.
